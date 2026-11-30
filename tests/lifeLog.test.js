@@ -193,7 +193,7 @@ test("logActivityStarted records job search", () => {
 
     const activity = {
         name: "findJob",
-        target: "Retail Associate"
+        target: "retail"
     };
 
     const entry = logActivityStarted(life, "2000-01-05", activity);
@@ -235,7 +235,7 @@ test("logActivityCompleted shows a successful job search", () => {
 
     const activity = {
         name: "findJob",
-        target: "Retail Associate"
+        target: "retail"
     };
 
     const entry = logActivityCompleted(life, "2000-01-30", activity, "success");
@@ -259,7 +259,7 @@ test("logActivityCompleted shows a failed job search", () => {
 
     const activity = {
         name: "findJob",
-        target: "Retail Associate"
+        target: "retail"
     };
 
     const entry = logActivityCompleted(life, "2000-01-30", activity, "failure");
@@ -280,7 +280,7 @@ test("activity logging maintains sequential IDs", () => {
 
     const activity = {
         name: "findJob",
-        target: "Retail Associate"
+        target: "retail"
     };
 
     logActivityStarted(life, "2000-01-05", activity);
@@ -297,7 +297,7 @@ test("logActivityCompleted with an unknown activity", () => {
 
     const activity = {
         name: "newt",
-        target: "Retail Associate"
+        target: "retail"
     };
 
     
@@ -313,7 +313,7 @@ test("logActivityCompleted with an unknown result type", () => {
 
     const activity = {
         name: "findJob",
-        target: "Retail Associate"
+        target: "retail"
     };
 
     const result = "newt";
@@ -332,7 +332,7 @@ test("logActivityAbandoned shows an abandoned job search", () => {
 
     const activity = {
         name: "findJob",
-        target: "Retail Associate"
+        target: "retail"
     };
 
     const entry = logActivityAbandoned(life, "2000-01-30", activity);
@@ -352,7 +352,7 @@ test("logActivityAbandoned with an unknown activity", () => {
 
     const activity = {
         name: "newt",
-        target: "Retail Associate"
+        target: "retail"
     };
 
 

@@ -1,5 +1,3 @@
-
-
 // actionQueue.js
 // Manages queued activities and their execution
 
@@ -11,6 +9,7 @@ import {
     logActivityAbandoned
 } from "./lifeLog.js";
 
+import { getWellnessModifier } from "./wellness.js";
 
 // Add an action to the queue
 export function addAction(life, action) {
@@ -22,16 +21,16 @@ export function addAction(life, action) {
         throw new Error("Action must have an actionType");
     }    
 
-logActivityStarted(
-    life,
-    life.dates.currentDate,
-    {
-        name: action.actionType,
-        target: action.target
-    }
-);
+    logActivityStarted(
+        life,
+        life.dates.currentDate,
+        {
+            name: action.actionType,
+            target: action.target
+        }
+    );
 
-life.actionQueue.push(action);
+    life.actionQueue.push(action);
 }
 
 // Remove an action from the queue
@@ -70,6 +69,8 @@ export function processActionQueue(life, availableHours) {
     ) {
         throw new Error(`Invalid availableHours: ${availableHours}`);
     }
+
+    // Get wellness modifier, apply it to total study hours
 
     let remainingHours = availableHours;
     let index = 0;

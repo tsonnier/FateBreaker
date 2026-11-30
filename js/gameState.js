@@ -15,7 +15,7 @@ export const game = {
         vitalStats: {
             money: 1000,
             health: 100,
-            wellBeing: 0
+            wellBeing: 50
         },
         job: {
             jobName: null,

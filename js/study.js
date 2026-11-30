@@ -1,3 +1,5 @@
+import { getWellnessModifier } from "./wellness.js";
+
 // List of skills 
 export const skills = {
     charisma: {
@@ -85,28 +87,38 @@ export function calculateEffortToReachTarget(
 }
 
 export function study(life, studyHours) {
-    // TODO: multiply skill effort from metaprogression
-
-    if (typeof(studyHours) != "number")
+    if (typeof studyHours !== "number")
         throw new Error(`studyHours is not a number: ${studyHours}`);
+
     if (!Number.isFinite(studyHours) || studyHours < 0)
-       throw new Error(`Invalid studyHours: ${studyHours}`);
+        throw new Error(`Invalid studyHours: ${studyHours}`);
 
+    const wellnessModifier = getWellnessModifier(life);
+    const totalEffort = studyHours * wellnessModifier;
 
-    let remainingHours = studyHours;
+    let remainingEffort = totalEffort;
+    let index = 0;
 
-    // Process study priorities.
-    for (const priority of life.studyPriorities)
-    {
+    while (
+        index < life.studyPriorities.length &&
+        remainingEffort > 0
+    ) {
+        const priority = life.studyPriorities[index];
         const skill = life.skills[priority.skill];
 
-        // Skip locked skills
-        if (!skill.unlocked) continue;
+        if (!skill) {
+            throw new Error(`Unknown skill: ${priority.skill}`);
+        }
 
-        // Skip completed priorities
-        if (skill.level >= priority.targetLevel) continue;
+        if (!skill.unlocked) {
+            index++;
+            continue;
+        }
 
-        if (remainingHours <= 0) break;
+        if (skill.level >= priority.targetLevel) {
+            index++;
+            continue;
+        }
 
         const effortToTarget = calculateEffortToReachTarget(
             skill.level,
@@ -114,20 +126,30 @@ export function study(life, studyHours) {
         );
 
         const effortToApply = Math.min(
-            remainingHours,
+            remainingEffort,
             effortToTarget
         );
 
-        // Increase skills.
         const result = applyStudyEffort(
             skill.level,
             effortToApply
         );
 
         skill.level = result.skillLevel;
-        remainingHours -= effortToApply;
-        
+        remainingEffort -= effortToApply;
+
+        if (skill.level < priority.targetLevel) {
+            break;
+        }
+
+        index++;
     }
 
-    // Return unused hours and progress information.
+    const effortUsed = totalEffort - remainingEffort;
+    const hoursUsed = effortUsed / wellnessModifier;
+
+    return {
+        hoursUsed,
+        hoursLeft: studyHours - hoursUsed
+    };
 }

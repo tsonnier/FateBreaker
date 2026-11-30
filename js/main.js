@@ -124,23 +124,32 @@ function simulateDay() {
     const dailySleepHours = dailySchedule["sleep"];
     let dailyOtherHours = dailySchedule["other"];
 
-    // Process employment
-    if(game.life.job.jobName === null) // character is unemployed, send their work hours to Other
-    {
+    // Process employment.
+    if (life.job.jobName === null) {
         dailyOtherHours += dailyWorkHours;
-    }
-    else
-    {
-        const earnings = work(game.life, dailyWorkHours);
+    } else {
+        work(life, dailyWorkHours);
     }
 
-    // Process Other hours
+    // Process Other activities.
+    const unusedHours = processActionQueue(
+        life,
+        dailyOtherHours
+    );
+
+    dailyStudyHours += unusedHours;
 
     // Process Study hours
+    const studyResults = study(
+        life,
+        dailyStudyHours
+    );
 
     // Process Leisure
 
     // Process Sleep
+
+    // Process Expenses
 
     // Advance calendar
 

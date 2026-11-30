@@ -105,7 +105,17 @@ test("study skips completed priorities and processes the next one", () => {
         studyPriorities: [
             { skill: "charisma", targetLevel: 5 },
             { skill: "medicine", targetLevel: 1 }
-        ]
+        ],
+        vitalStats: {
+            wellBeing: 50
+        },
+        schedule: {
+            work: 45,
+            study: 14,
+            sleep: 56,
+            leisure: 28,
+            other: 25
+        }
     };
 
     study(life, 10);

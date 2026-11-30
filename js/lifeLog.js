@@ -11,6 +11,8 @@ export const logTypes = [
     "obstacle"
 ];
 
+import { jobs } from "./jobs.js";
+
 
 // Add an entry to the life log
 export function addLogEntry(life, date, type, description = "") {
@@ -73,7 +75,7 @@ export function logActivityStarted(life, date, activity) {
                 life,
                 date,
                 "activity",
-                `Started seeking a job as a ${activity.target}`
+                `Started seeking a job as a ${jobs[activity.target].name}`
             );
 
         default:
@@ -95,14 +97,14 @@ export function logActivityCompleted(life, date, activity, result) {
                         life,
                         date,
                         "activity",
-                        `Got a job as a ${activity.target}`
+                        `Got a job as a ${jobs[activity.target].name}`
                     );                    
                 case "failure":
                     return addLogEntry(
                         life,
                         date,
                         "activity",
-                        `Failed to get a job as a ${activity.target}`
+                        `Failed to get a job as a ${jobs[activity.target].name}`
                     );
                 default:
                     throw new Error(
@@ -127,7 +129,7 @@ export function logActivityAbandoned(life, date, activity) {
                 life,
                 date,
                 "activity",
-                `Stopped looking for a job as a ${activity.target}`
+                `Stopped looking for a job as a ${jobs[activity.target].name}`
             );
 
         default:
